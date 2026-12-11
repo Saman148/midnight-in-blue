@@ -1357,3 +1357,6 @@ body.stage-mode {
 /* Keep the long birthday letter reachable on short screens without scrolling the whole experience. */
 #letter.active{max-height:calc(100svh - 120px);overflow-y:auto;overscroll-behavior:contain;padding:14px 12px;scrollbar-width:thin;scrollbar-color:#6587a7 rgba(9,24,40,.75)}
 #letter.active::-webkit-scrollbar{width:8px}#letter.active::-webkit-scrollbar-track{background:rgba(9,24,40,.75);border-radius:8px}#letter.active::-webkit-scrollbar-thumb{background:#6587a7;border:2px solid #0a1728;border-radius:8px}
+
+/* Visible music control for mobile autoplay restrictions */
+.music-toggle{position:fixed;top:62px;right:22px;z-index:6;border:1px solid rgba(156,188,220,.34);border-radius:100px;padding:7px 12px;color:#a6bad0;background:rgba(10,23,40,.9);font:10px var(--mono);letter-spacing:.04em;cursor:pointer}.music-toggle:hover{border-color:#9bbbd8;background:rgba(35,65,95,.9)}.music-toggle:focus-visible{outline:2px solid #b9d9f4;outline-offset:3px}@media(max-width:520px){.music-toggle{top:58px;right:12px;padding:6px 9px;font-size:9px}}
