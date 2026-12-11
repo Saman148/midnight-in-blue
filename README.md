@@ -1,31 +1,23 @@
 # MIDNIGHT IN BLUE
 
-A small, static birthday world made for Mateo. It uses only HTML, CSS, browser JavaScript, Canvas 2D, and an optional audio file selected locally by the visitor. No build step, backend, database, external API, or API key is required.
+A static birthday experience for Mateo, built with vanilla HTML, CSS, JavaScript, and Canvas 2D. No build step, backend, database, external API, or API key is required.
 
 ## Run locally
 
-Open `index.html` directly, or serve this folder with any static file server. For example:
+Open `index.html` directly or serve this folder with a static server, for example:
 
 ```sh
 python3 -m http.server 8000
 ```
 
-Then visit `http://localhost:8000`. The project has no package installation step.
+## Experience
 
-## Explore
-
-- **Rainy night:** the background rain is drawn on Canvas and can be switched off. It also respects the operating system's reduced-motion preference.
-- **Little game:** collect three treats and find the lily. Use arrow keys or WASD, or the touch controls. There is no timer.
-- **Art gallery:** empty frames are intentional until Mateo's artwork is selected and approved for sharing.
-- **Music corner:** choose an audio file from your device; it is played locally and is not uploaded. The Deftones link points to the official site.
-- **Birthday gift:** open and close the illustrated gift box.
-- **Secret room:** enter `midnight`. This is a playful interaction only, not a security feature.
-- **Birthday letter:** a short birthday note to Mateo.
-
-## Customize safely
-
-Use the existing sections in `index.html`, styles in `styles/main.css`, and focused scripts in `scripts/`. Keep artwork and audio rights in mind. Do not add personal or sensitive details without permission, and never put credentials or API keys in frontend files.
+- A romantic yes/no opening and three sequential puzzles.
+- A pixel cat game with keyboard and touch controls.
+- A birthday letter from Harold, with the supplied Galician message and birthday audio.
+- Local rain animation with a motion toggle and reduced-motion support.
+- Two ambient tracks that rotate during the opening and puzzle stages; the birthday track takes over at the letter.
 
 ## GitHub Pages
 
-This is a root-based static site. In the repository's **Settings → Pages**, choose the branch and `/ (root)` folder that contain `index.html`. The page and asset links use relative paths, so they also work when hosted under a repository path. After publishing, open the Pages URL and check the intro, rain toggle, keyboard and touch game controls, artwork placeholders, and audio picker on a phone-sized and desktop-sized viewport. No workflow or repository setting is changed by this project.
+This is a root-based static site. In **Settings → Pages**, select the `main` branch and `/ (root)`. The relative asset paths support the repository URL. Keep the included audio files in `assets/audio/` when publishing.
