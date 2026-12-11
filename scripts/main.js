@@ -74,23 +74,50 @@
     player.currentTime = 0;
     player.removeAttribute('src');
     player.load();
-    const audio = document.getElementById('birthday-audio'); audio.currentTime = 0; audio.play().catch(() => {});
+    activeAudio = birthdayAudio;
+    celebrationStarted = true;
+    triedAutoplay = false;
+    birthdayAudio.currentTime = 0;
+    playCurrentAudio();
     const field = document.getElementById('fireworks'); field.replaceChildren();
     for (let i=0;i<32;i++) { const burst=document.createElement('i'); burst.style.setProperty('--x', `${Math.random()*100}vw`); burst.style.setProperty('--delay', `${Math.random()*1.8}s`); burst.style.setProperty('--hue', `${195+Math.random()*90}`); field.append(burst); }
   }
 
   const playlist = ['assets/audio/Lucky%20You%20%20%20Deftones.mp3', 'assets/audio/risk%20(slowed%20%2B%20reverb).m4a'];
   const player = document.getElementById('playlist-audio');
+  const birthdayAudio = document.getElementById('birthday-audio');
+  const musicToggle = document.getElementById('music-toggle');
   let trackIndex = 0;
   let triedAutoplay = false;
+  let requestPending = false;
+  let celebrationStarted = false;
+  let activeAudio = player;
   player.src = playlist[trackIndex];
   player.loop = false;
-  player.addEventListener('ended', () => { trackIndex = (trackIndex + 1) % playlist.length; player.src = playlist[trackIndex]; player.play().catch(() => {}); });
-  function startMusic() { if (triedAutoplay) return; triedAutoplay = true; player.play().catch(() => {}); }
-  player.play().then(() => { triedAutoplay = true; }).catch(() => {});
-  window.addEventListener('pointerdown', startMusic, { once: true });
-  window.addEventListener('keydown', startMusic, { once: true });
-
+  function syncMusicControl() {
+    const playing = !activeAudio.paused;
+    musicToggle.setAttribute('aria-pressed', String(playing));
+    musicToggle.textContent = playing ? 'Music: on · tap to pause' : 'Music: tap to play';
+  }
+  function playCurrentAudio() {
+    if (triedAutoplay || requestPending || !activeAudio.paused) return;
+    requestPending = true;
+    activeAudio.play().then(() => { triedAutoplay = true; requestPending = false; syncMusicControl(); }).catch(() => { requestPending = false; syncMusicControl(); });
+  }
+  player.addEventListener('ended', () => { trackIndex = (trackIndex + 1) % playlist.length; player.src = playlist[trackIndex]; triedAutoplay = false; playCurrentAudio(); });
+  musicToggle.addEventListener('click', () => {
+    if (activeAudio.paused) { triedAutoplay = false; playCurrentAudio(); }
+    else activeAudio.pause();
+    syncMusicControl();
+  });
+  player.addEventListener('pause', syncMusicControl);
+  player.addEventListener('play', syncMusicControl);
+  birthdayAudio.addEventListener('pause', syncMusicControl);
+  birthdayAudio.addEventListener('play', syncMusicControl);
+  document.addEventListener('pointerdown', playCurrentAudio);
+  document.addEventListener('touchend', playCurrentAudio, { passive: true });
+  document.addEventListener('keydown', playCurrentAudio);
+  player.play().then(() => { triedAutoplay = true; syncMusicControl(); }).catch(syncMusicControl);
   const motionButton = document.getElementById('motion-toggle');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   let rainOn = !reduced.matches;
