@@ -114,8 +114,8 @@
   player.addEventListener('play', syncMusicControl);
   birthdayAudio.addEventListener('pause', syncMusicControl);
   birthdayAudio.addEventListener('play', syncMusicControl);
-  document.addEventListener('pointerdown', playCurrentAudio);
-  document.addEventListener('touchend', playCurrentAudio, { passive: true });
+  document.addEventListener('pointerdown', event => { if (!musicToggle.contains(event.target)) playCurrentAudio(); });
+  document.addEventListener('touchend', event => { if (!musicToggle.contains(event.target)) playCurrentAudio(); }, { passive: true });
   document.addEventListener('keydown', playCurrentAudio);
   player.play().then(() => { triedAutoplay = true; syncMusicControl(); }).catch(syncMusicControl);
   const motionButton = document.getElementById('motion-toggle');
