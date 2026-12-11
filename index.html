@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#07111f">
+  <title>Happy Birthday</title><link rel="icon" href="assets/icons/lily.svg" type="image/svg+xml"><link rel="stylesheet" href="styles/main.css">
+  <script defer src="scripts/rain.js"></script><script defer src="scripts/game.js"></script><script defer src="scripts/main.js"></script>
+</head>
+<body class="stage-mode">
+  <canvas class="rain" id="rain" aria-hidden="true"></canvas><div class="page-glow" aria-hidden="true"></div>
+  <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false"><span class="motion-dot"></span><span class="motion-label">Rain: on</span></button>
+  <main class="stage-shell">
+    <p class="stage-brand">I LOVE YOU <span>MATEO</span></p>
+    <section class="stage active" id="question" aria-labelledby="question-title">
+      <p class="eyebrow">Answer this quiestion</p><h1 id="question-title">Do you love me?</h1>
+      <div class="answer-buttons"><button class="button button-primary" id="yes-button">Yes</button><button class="button button-no" id="no-button">No</button></div>
+      <p class="stage-hint" id="answer-hint" aria-live="polite"></p>
+    </section>
+    <section class="stage" id="good-boy" aria-live="polite"><p class="eyebrow">THAT’S WHAT I THOUGHT</p><h1>Good boy.</h1></section>
+    <section class="stage puzzle-stage" id="puzzles" aria-labelledby="puzzle-title">
+      <p class="eyebrow" id="puzzle-count">PUZZLE 1 OF 3</p><h1 id="puzzle-title">Put the night in order.</h1>
+      <p class="puzzle-prompt" id="puzzle-prompt"></p><div class="puzzle-content" id="puzzle-content"></div>
+      <p class="stage-hint" id="puzzle-feedback" aria-live="polite"></p>
+    </section>
+    <section class="stage cat-game" id="cat-game" aria-label="Cat game">
+      <p class="eyebrow">Play game</p><h1>Play this black cat game.</h1><p class="puzzle-prompt">Collect three treats, then reach the food. Arrow keys, WASD, or the touch arrows.</p>
+      <div class="game-shell"><div class="game-topline"><span id="game-status" aria-live="polite">Find the three treats.</span><span id="game-count">0 / 3</span></div><div class="canvas-wrap"><canvas id="game-canvas" width="320" height="192" aria-label="Move the cat to collect three treats and reach the lily."></canvas><div class="game-win" id="game-win" hidden>Happy birthday, Mateo!</div></div><div class="game-controls"><div class="dpad"><button data-move="up" aria-label="Move up">↑</button><button data-move="left" aria-label="Move left">←</button><button data-move="down" aria-label="Move down">↓</button><button data-move="right" aria-label="Move right">→</button></div></div></div>
+    </section>
+    <section class="stage letter-stage" id="letter" aria-labelledby="letter-title">
+      <div class="age-splash" id="age-splash" aria-live="polite">16</div>
+      <div class="letter-content" id="letter-content"><p class="eyebrow">24 DE DECEMBRO DE 2026</p><h1 id="letter-title">Feliz aniversario, Mateo!</h1>
+      <article class="birthday-letter" lang="gl"><p>A verdade é que pasei esta mensaxe por un tradutor e non sei se a traducirá correctamente ou non.</p><p>Sinceramente, non son moi bo escribindo mensaxes de aniversario, porque nunca o fixen antes e, en xeral, non sei moi ben que escribir. Así que simplemente vou escribirche todo o que me vaia pasando pola cabeza.</p><p>Quero darche as grazas por aparecer na miña vida. Grazas a ti puiden experimentar algo que nunca antes experimentara. É algo que me resulta estraño, pero tamén moi interesante.</p><p>Espero que che gustase este agasallo.</p><p>Quero que escoites isto de min, porque estou dicíndoche a verdade: es o rapaz máis incrible que coñecín. Nunca te infravalores nin penses menos de ti mesmo. De verdade, es un artista auténtico. Os teus debuxos son auténticas obras de arte. Continúa neste camiño e nunca deixes de facelo.</p><p>Non lle deas ningunha importancia ao que digan os demais. Non son máis ca un grupo de perdedores que non soportan ver como tes éxito.</p><p class="signature">Con cariño,<br><strong>Harold</strong></p></article></div>
+    </section>
+    <p class="stage-progress" id="stage-progress">01 <span>—</span> 04</p>
+  </main>
+  <div class="fireworks" id="fireworks" aria-hidden="true"></div><audio id="playlist-audio" preload="auto"></audio><audio id="birthday-audio" src="assets/audio/HappyBirthday.m4a" preload="auto"></audio>
+</body>
+</html>
